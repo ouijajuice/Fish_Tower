@@ -8,16 +8,16 @@ public class FishGenerator : MonoBehaviour
         public string shapeKeyName;
         [Range(0f, 100f)] public float minWeight;
         [Range(0f, 100f)] public float maxWeight;
-        [Range(0f, 1f)] public float chanceToApply; // Set < 1 for rarer traits like Head_Hump or Chin_Hump
+        [Range(0f, 1f)] public float chanceToApply;
     }
 
     [System.Serializable]
     public struct MaterialSlotRule
     {
-        public string label;        // Just for readability in the Inspector (e.g., "Body", "Fins", "Eyes")
-        public int materialIndex;   // Matches the Element index in SkinnedMeshRenderer -> Materials
-        public bool skipRecolor;    // Check this for eyes/pupils if you want to keep their default color
-        public Gradient colorPool;  // Colors this specific part can roll from
+        public string label;
+        public int materialIndex;
+        public bool skipRecolor;
+        public Gradient colorPool;
     }
 
     [Header("Mesh Reference")]
@@ -33,15 +33,9 @@ public class FishGenerator : MonoBehaviour
     [Header("Material Slots")]
     public MaterialSlotRule[] materialSlotRules;
 
-    [Header("Optional Swim Shader")]
-    public bool useSwimShader = false;
-    public Vector2 swimSpeedRange = new Vector2(4f, 7.5f);
-
     private MaterialPropertyBlock _propBlock;
     private int _colorPropId;
-    private int _swimSpeedPropId;
 
-    // Automatically populates your 11 Shape Keys when you attach this script in Unity
     private void Reset()
     {
         fishRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
@@ -65,7 +59,6 @@ public class FishGenerator : MonoBehaviour
     private void Awake()
     {
         _colorPropId = Shader.PropertyToID(colorPropertyName);
-        _swimSpeedPropId = Shader.PropertyToID("_SwimSpeed");
     }
 
     private void Start()
@@ -86,7 +79,6 @@ public class FishGenerator : MonoBehaviour
         Random.InitState(seed);
         Mesh mesh = fishRenderer.sharedMesh;
 
-        // 1. Apply Shape Keys
         foreach (var rule in shapeKeyRules)
         {
             int index = mesh.GetBlendShapeIndex(rule.shapeKeyName);
@@ -99,12 +91,9 @@ public class FishGenerator : MonoBehaviour
             fishRenderer.SetBlendShapeWeight(index, weight);
         }
 
-        // 2. Recolor Each Material Slot Independently
         _propBlock ??= new MaterialPropertyBlock();
         if (_colorPropId == 0) _colorPropId = Shader.PropertyToID(colorPropertyName);
-        if (_swimSpeedPropId == 0) _swimSpeedPropId = Shader.PropertyToID("_SwimSpeed");
 
-        float swimSpeed = Random.Range(swimSpeedRange.x, swimSpeedRange.y);
         int totalMaterials = fishRenderer.sharedMaterials.Length;
 
         foreach (var slot in materialSlotRules)
@@ -117,11 +106,6 @@ public class FishGenerator : MonoBehaviour
             if (!slot.skipRecolor && slot.colorPool != null)
             {
                 _propBlock.SetColor(_colorPropId, slot.colorPool.Evaluate(Random.value));
-            }
-
-            if (useSwimShader)
-            {
-                _propBlock.SetFloat(_swimSpeedPropId, swimSpeed);
             }
 
             fishRenderer.SetPropertyBlock(_propBlock, slot.materialIndex);
