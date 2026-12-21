@@ -525,17 +525,17 @@ SkinnedMeshRenderer:
   m_Mesh: {fileID: 2586148439552901436, guid: facf3af7707243c438edc3065c1a240a, type: 3}
   m_Bones: []
   m_BlendShapeWeights:
-  - 2.986741
-  - 4.6232224
-  - 35.655804
-  - 99.42561
-  - 8.348
-  - 20.40739
-  - 47.24161
-  - 93.24341
-  - 96.46783
-  - 69.93762
-  - 19.660723
+  - 81.319664
+  - 1.6835332
+  - 15.112376
+  - 51.59083
+  - 48.14822
+  - 0
+  - 21.892727
+  - 42.05951
+  - 21.425426
+  - 0
+  - 56.92145
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0.1801542, z: -1.634239}
@@ -555,6 +555,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishGenerator
   fishRenderer: {fileID: 5336186961437043030}
   colorPropertyName: _BaseColor
+  masterGradient:
+    serializedVersion: 2
+    key0: {r: 1, g: 0, b: 0, a: 1}
+    key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+    key2: {r: 1, g: 1, b: 1, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+    key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+    key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+    key7: {r: 1, g: 0, b: 0.9233203, a: 0}
+    ctime0: 0
+    ctime1: 16769
+    ctime2: 18119
+    ctime3: 18697
+    ctime4: 20432
+    ctime5: 41634
+    ctime6: 56090
+    ctime7: 65535
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 8
+    m_NumAlphaKeys: 2
+  hueVariation: 0.036
+  saturationVariation: 0.266
+  valueVariation: 0.315
+  rareNewColorChance: 0.194
   shapeKeyRules:
   - shapeKeyName: Body_Length
     minWeight: 0
@@ -575,7 +609,7 @@ MonoBehaviour:
   - shapeKeyName: Snout_Length
     minWeight: 0
     maxWeight: 100
-    chanceToApply: 1
+    chanceToApply: 0.5
   - shapeKeyName: Head_Hump
     minWeight: 0
     maxWeight: 100
@@ -604,23 +638,25 @@ MonoBehaviour:
   - label: Body
     materialIndex: 0
     skipRecolor: 0
-    colorPool:
+    useNoisePattern: 1
+    useCustomGradients: 0
+    colorAPool:
       serializedVersion: 2
       key0: {r: 1, g: 0, b: 0, a: 1}
-      key1: {r: 1, g: 0.7879435, b: 0, a: 1}
-      key2: {r: 0, g: 1, b: 0.032796383, a: 0}
-      key3: {r: 1, g: 1, b: 1, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0.18431373, g: 0, b: 0.5529412, a: 0}
-      key6: {r: 0.3557911, g: 0, b: 1, a: 0}
-      key7: {r: 0, g: 0.81569195, b: 1, a: 0}
+      key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+      key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+      key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+      key7: {r: 1, g: 0, b: 0.9233203, a: 0}
       ctime0: 0
       ctime1: 16769
-      ctime2: 43947
-      ctime3: 44718
-      ctime4: 45875
-      ctime5: 46838
-      ctime6: 51850
+      ctime2: 18119
+      ctime3: 18697
+      ctime4: 20432
+      ctime5: 41634
+      ctime6: 56090
       ctime7: 65535
       atime0: 0
       atime1: 65535
@@ -630,30 +666,62 @@ MonoBehaviour:
       atime5: 0
       atime6: 0
       atime7: 0
-      m_Mode: 2
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 2
+    colorBPool:
+      serializedVersion: 2
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+      key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+      key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+      key7: {r: 1, g: 0, b: 0.9233203, a: 0}
+      ctime0: 0
+      ctime1: 16769
+      ctime2: 18119
+      ctime3: 18697
+      ctime4: 20432
+      ctime5: 41634
+      ctime6: 56090
+      ctime7: 65535
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
       m_ColorSpace: -1
       m_NumColorKeys: 8
       m_NumAlphaKeys: 2
   - label: Head
     materialIndex: 1
     skipRecolor: 0
-    colorPool:
+    useNoisePattern: 0
+    useCustomGradients: 0
+    colorAPool:
       serializedVersion: 2
       key0: {r: 1, g: 0, b: 0, a: 1}
-      key1: {r: 1, g: 0.7879435, b: 0, a: 1}
-      key2: {r: 0, g: 1, b: 0.032796383, a: 0}
-      key3: {r: 1, g: 1, b: 1, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0.18431373, g: 0, b: 0.5529412, a: 0}
-      key6: {r: 0.3557911, g: 0, b: 1, a: 0}
-      key7: {r: 0, g: 0.81569195, b: 1, a: 0}
+      key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+      key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+      key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+      key7: {r: 1, g: 0, b: 0.9233203, a: 0}
       ctime0: 0
       ctime1: 16769
-      ctime2: 43369
-      ctime3: 44718
-      ctime4: 45875
-      ctime5: 46838
-      ctime6: 51850
+      ctime2: 18119
+      ctime3: 18697
+      ctime4: 20432
+      ctime5: 41634
+      ctime6: 56090
       ctime7: 65535
       atime0: 0
       atime1: 65535
@@ -663,17 +731,79 @@ MonoBehaviour:
       atime5: 0
       atime6: 0
       atime7: 0
-      m_Mode: 2
+      m_Mode: 0
       m_ColorSpace: -1
       m_NumColorKeys: 8
+      m_NumAlphaKeys: 2
+    colorBPool:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
       m_NumAlphaKeys: 2
   - label: Eyes
     materialIndex: 2
     skipRecolor: 0
-    colorPool:
+    useNoisePattern: 0
+    useCustomGradients: 1
+    colorAPool:
       serializedVersion: 2
       key0: {r: 0, g: 0, b: 0, a: 1}
-      key1: {r: 0, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 33346
+      ctime1: 33731
+      ctime2: 34310
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+    colorBPool:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -703,10 +833,42 @@ MonoBehaviour:
   - label: Mouth_Interior
     materialIndex: 3
     skipRecolor: 0
-    colorPool:
+    useNoisePattern: 0
+    useCustomGradients: 1
+    colorAPool:
       serializedVersion: 2
-      key0: {r: 0.33962262, g: 0, b: 0, a: 1}
-      key1: {r: 0.6981132, g: 0, b: 0.29627147, a: 1}
+      key0: {r: 0.7264151, g: 0, b: 0, a: 1}
+      key1: {r: 0.41509432, g: 0, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    colorBPool:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -736,23 +898,25 @@ MonoBehaviour:
   - label: Spines
     materialIndex: 4
     skipRecolor: 0
-    colorPool:
+    useNoisePattern: 0
+    useCustomGradients: 0
+    colorAPool:
       serializedVersion: 2
-      key0: {r: 0.4245283, g: 0, b: 0, a: 1}
-      key1: {r: 0.3584906, g: 0.28257495, b: 0, a: 1}
-      key2: {r: 0, g: 0.2924528, b: 0.00917499, a: 0}
-      key3: {r: 0.2735849, g: 0.2735849, b: 0.2735849, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0.094339676, g: 0, b: 0.2830189, a: 0}
-      key6: {r: 0.117831975, g: 0, b: 0.3301887, a: 0}
-      key7: {r: 0, g: 0.23854972, b: 0.2924528, a: 0}
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+      key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+      key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+      key7: {r: 1, g: 0, b: 0.9233203, a: 0}
       ctime0: 0
       ctime1: 16769
-      ctime2: 34502
-      ctime3: 44718
-      ctime4: 45875
-      ctime5: 46838
-      ctime6: 51850
+      ctime2: 18119
+      ctime3: 18697
+      ctime4: 20432
+      ctime5: 41634
+      ctime6: 56090
       ctime7: 65535
       atime0: 0
       atime1: 65535
@@ -762,30 +926,62 @@ MonoBehaviour:
       atime5: 0
       atime6: 0
       atime7: 0
-      m_Mode: 2
+      m_Mode: 0
       m_ColorSpace: -1
       m_NumColorKeys: 8
+      m_NumAlphaKeys: 2
+    colorBPool:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
       m_NumAlphaKeys: 2
   - label: Fins
     materialIndex: 5
     skipRecolor: 0
-    colorPool:
+    useNoisePattern: 1
+    useCustomGradients: 0
+    colorAPool:
       serializedVersion: 2
-      key0: {r: 0.49056602, g: 0, b: 0, a: 1}
-      key1: {r: 0.7264151, g: 0.572586, b: 0, a: 1}
-      key2: {r: 0, g: 0.6509434, b: 0.020421753, a: 0}
-      key3: {r: 1, g: 1, b: 1, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0.17610072, g: 0, b: 0.5283019, a: 0}
-      key6: {r: 0.19863105, g: 0, b: 0.5566038, a: 0}
-      key7: {r: 0, g: 0.44631886, b: 0.5471698, a: 0}
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+      key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+      key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+      key7: {r: 1, g: 0, b: 0.9233203, a: 0}
       ctime0: 0
       ctime1: 16769
-      ctime2: 43176
-      ctime3: 44718
-      ctime4: 45875
-      ctime5: 46838
-      ctime6: 51850
+      ctime2: 18119
+      ctime3: 18697
+      ctime4: 20432
+      ctime5: 41634
+      ctime6: 56090
       ctime7: 65535
       atime0: 0
       atime1: 65535
@@ -795,12 +991,40 @@ MonoBehaviour:
       atime5: 0
       atime6: 0
       atime7: 0
-      m_Mode: 2
+      m_Mode: 0
       m_ColorSpace: -1
       m_NumColorKeys: 8
       m_NumAlphaKeys: 2
-  useSwimShader: 0
-  swimSpeedRange: {x: 4, y: 7.5}
+    colorBPool:
+      serializedVersion: 2
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0.96657693, b: 0, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0.4220425, g: 1, b: 0.26666665, a: 0}
+      key5: {r: 0, g: 0.9999995, b: 1, a: 0}
+      key6: {r: 0, g: 0.16279078, b: 1, a: 0}
+      key7: {r: 1, g: 0, b: 0.9233203, a: 0}
+      ctime0: 0
+      ctime1: 16769
+      ctime2: 18119
+      ctime3: 18697
+      ctime4: 20432
+      ctime5: 41634
+      ctime6: 56090
+      ctime7: 65535
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

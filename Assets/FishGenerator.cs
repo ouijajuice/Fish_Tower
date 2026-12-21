@@ -17,7 +17,12 @@ public class FishGenerator : MonoBehaviour
         public string label;
         public int materialIndex;
         public bool skipRecolor;
-        public Gradient colorPool;
+        public bool useNoisePattern;
+
+        [Header("Override Master Palette")]
+        public bool useCustomGradients;
+        public Gradient colorAPool;
+        public Gradient colorBPool;
     }
 
     [Header("Mesh Reference")]
@@ -26,6 +31,13 @@ public class FishGenerator : MonoBehaviour
     [Header("Shader Property")]
     [Tooltip("Use '_BaseColor' for URP/HDRP Lit, or '_Color' for Built-in Standard.")]
     public string colorPropertyName = "_BaseColor";
+
+    [Header("Master Color Palette")]
+    public Gradient masterGradient;
+    [Range(0f, 0.5f)] public float hueVariation = 0.06f;
+    [Range(0f, 0.5f)] public float saturationVariation = 0.2f;
+    [Range(0f, 0.5f)] public float valueVariation = 0.25f;
+    [Range(0f, 1f)] public float rareNewColorChance = 0.12f;
 
     [Header("Shape Keys")]
     public ShapeKeyRule[] shapeKeyRules;
@@ -79,6 +91,7 @@ public class FishGenerator : MonoBehaviour
         Random.InitState(seed);
         Mesh mesh = fishRenderer.sharedMesh;
 
+        //shape key randomization
         foreach (var rule in shapeKeyRules)
         {
             int index = mesh.GetBlendShapeIndex(rule.shapeKeyName);
@@ -91,11 +104,20 @@ public class FishGenerator : MonoBehaviour
             fishRenderer.SetBlendShapeWeight(index, weight);
         }
 
+        
+        Color fishBaseColor = masterGradient != null ? masterGradient.Evaluate(Random.value) : Color.white;
+
         _propBlock ??= new MaterialPropertyBlock();
-        if (_colorPropId == 0) _colorPropId = Shader.PropertyToID(colorPropertyName);
+
+        int colorAId = Shader.PropertyToID("_ColorA");
+        int colorBId = Shader.PropertyToID("_ColorB");
+        int tilingId = Shader.PropertyToID("_PatternTiling");
+        int offsetId = Shader.PropertyToID("_PatternOffset");
+        int fallbackColorId = Shader.PropertyToID(colorPropertyName);
 
         int totalMaterials = fishRenderer.sharedMaterials.Length;
 
+        //material slot randomization
         foreach (var slot in materialSlotRules)
         {
             if (slot.materialIndex < 0 || slot.materialIndex >= totalMaterials) continue;
@@ -103,12 +125,60 @@ public class FishGenerator : MonoBehaviour
             _propBlock.Clear();
             fishRenderer.GetPropertyBlock(_propBlock, slot.materialIndex);
 
-            if (!slot.skipRecolor && slot.colorPool != null)
+            
+            if (!slot.skipRecolor)
             {
-                _propBlock.SetColor(_colorPropId, slot.colorPool.Evaluate(Random.value));
+                Color colA = slot.useCustomGradients
+                    ? (slot.colorAPool != null ? slot.colorAPool.Evaluate(Random.value) : Color.white)
+                    : GetVariedColor(fishBaseColor);
+
+                if (slot.useNoisePattern)
+                {
+                    Color colB = slot.useCustomGradients
+                        ? (slot.colorBPool != null ? slot.colorBPool.Evaluate(Random.value) : colA)
+                        : GetVariedColor(fishBaseColor);
+
+
+                    int style = Random.Range(0, 5);
+                    Vector2 tiling = style switch
+                    {
+                        0 => new Vector2(Random.Range(8f, 16f), Random.Range(1f, 2.5f)),
+                        1 => new Vector2(Random.Range(1f, 2.5f), Random.Range(7f, 13f)),
+                        2 => Vector2.one * Random.Range(6f, 12f),
+                        3 => Vector2.one * Random.Range(2f, 4f),
+                        _ => Vector2.one
+                    };
+
+                    if (style == 4) colB = colA;
+
+                    _propBlock.SetColor(colorAId, colA);
+                    _propBlock.SetColor(colorBId, colB);
+                    _propBlock.SetVector(tilingId, tiling);
+                    _propBlock.SetVector(offsetId, new Vector2(Random.Range(0f, 100f), Random.Range(0f, 100f)));
+                }
+                else
+                {
+                    _propBlock.SetColor(fallbackColorId, colA);
+                }
             }
 
             fishRenderer.SetPropertyBlock(_propBlock, slot.materialIndex);
         }
+    }
+
+    private Color GetVariedColor(Color baseColor)
+    {
+        if (masterGradient != null && Random.value <= rareNewColorChance)
+        {
+            return masterGradient.Evaluate(Random.value);
+        }
+
+        Color.RGBToHSV(baseColor, out float h, out float s, out float v);
+
+        h = Mathf.Repeat(h + Random.Range(-hueVariation, hueVariation), 1f);
+        s = Mathf.Clamp01(s + Random.Range(-saturationVariation, saturationVariation));
+        v = Mathf.Clamp01(v + Random.Range(-valueVariation, valueVariation));
+
+        return Color.HSVToRGB(h, s, v);
     }
 }
