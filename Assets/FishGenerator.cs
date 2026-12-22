@@ -29,8 +29,12 @@ public class FishGenerator : MonoBehaviour
     public SkinnedMeshRenderer fishRenderer;
 
     [Header("Shader Property")]
-    [Tooltip("Use '_BaseColor' for URP/HDRP Lit, or '_Color' for Built-in Standard.")]
+    [Tooltip("Use '_BaseColor' for URP and HDRP Lit, or '_Color' for Built-in.")]
     public string colorPropertyName = "_BaseColor";
+
+    [Header("Size Randomization")]
+    [Range(0.05f, 1f)] public float minSize = 0.05f;
+    [Range(0.05f, 1f)] public float maxSize = 1.0f;
 
     [Header("Master Color Palette")]
     public Gradient masterGradient;
@@ -89,6 +93,11 @@ public class FishGenerator : MonoBehaviour
         if (fishRenderer == null) return;
 
         Random.InitState(seed);
+
+        //size randomization
+        float scale = Random.Range(Mathf.Min(minSize, maxSize), Mathf.Max(minSize, maxSize));
+        transform.localScale = Vector3.one * scale;
+
         Mesh mesh = fishRenderer.sharedMesh;
 
         //shape key randomization
@@ -104,7 +113,6 @@ public class FishGenerator : MonoBehaviour
             fishRenderer.SetBlendShapeWeight(index, weight);
         }
 
-        
         Color fishBaseColor = masterGradient != null ? masterGradient.Evaluate(Random.value) : Color.white;
 
         _propBlock ??= new MaterialPropertyBlock();
@@ -125,7 +133,6 @@ public class FishGenerator : MonoBehaviour
             _propBlock.Clear();
             fishRenderer.GetPropertyBlock(_propBlock, slot.materialIndex);
 
-            
             if (!slot.skipRecolor)
             {
                 Color colA = slot.useCustomGradients
@@ -137,7 +144,6 @@ public class FishGenerator : MonoBehaviour
                     Color colB = slot.useCustomGradients
                         ? (slot.colorBPool != null ? slot.colorBPool.Evaluate(Random.value) : colA)
                         : GetVariedColor(fishBaseColor);
-
 
                     int style = Random.Range(0, 5);
                     Vector2 tiling = style switch
