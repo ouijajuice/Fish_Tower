@@ -2,6 +2,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// this script handles the fishing mechanics for a player character.
+/// it manages the fishing states, throwing the bobber, waiting for a fish to bite, and revealing the caught fish.
+/// </summary>
+
 public class FishingController : MonoBehaviour
 {
     private enum FishingState

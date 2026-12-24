@@ -1,5 +1,11 @@
 using UnityEngine;
 
+
+/// <summary>
+/// this script generates a random fish by modifying the mesh's shape keys and material colors based on defined rules.
+/// specifically for the fish model in this project, but can be adapted for other models with shape keys and materials.
+/// </summary>
+
 public class FishGenerator : MonoBehaviour
 {
     [System.Serializable]

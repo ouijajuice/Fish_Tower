@@ -1,6 +1,12 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// this script handles a fishing bobber's physics and collision detection.
+/// it allows the bobber to be launched, detects when it hits water or an invalid surface, and triggers events accordingly.
+/// it works with both collision and trigger events.
+/// </summary>
+
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Bobber : MonoBehaviour
 {

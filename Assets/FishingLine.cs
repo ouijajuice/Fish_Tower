@@ -1,5 +1,10 @@
 using UnityEngine;
 
+/// <summary>
+/// this script draws a fishing line between the rod tip and the bobber using a LineRenderer component.
+/// can probably be used for other things too, but it's specifically designed for fishing line in this context.
+/// </summary>
+
 [RequireComponent(typeof(LineRenderer))]
 public class FishingLine : MonoBehaviour
 {
