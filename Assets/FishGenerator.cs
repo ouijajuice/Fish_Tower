@@ -39,8 +39,8 @@ public class FishGenerator : MonoBehaviour
     public string colorPropertyName = "_BaseColor";
 
     [Header("Size Randomization")]
-    [Range(0.05f, 1f)] public float minSize = 0.05f;
-    [Range(0.05f, 1f)] public float maxSize = 1.0f;
+    [Range(0.05f, 5f)] public float minSize = 0.05f;
+    [Range(0.05f, 5f)] public float maxSize = 1.0f;
 
     [Header("Master Color Palette")]
     public Gradient masterGradient;

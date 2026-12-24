@@ -66,14 +66,6 @@ public class FishingController : MonoBehaviour
         ResetBobberToRod();
     }
 
-    private void LateUpdate()
-    {
-        if (currentState == FishingState.Idle && rodTip != null && bobber != null)
-        {
-            bobber.transform.position = rodTip.position + Vector3.down * 0.5f;
-        }
-    }
-
     private void Update()
     {
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
@@ -128,7 +120,6 @@ public class FishingController : MonoBehaviour
     {
         if (currentState != FishingState.InFlight) return;
 
-        Debug.Log("Missed the water! Returning bobber to rod.");
         ResetBobberToRod();
     }
 
@@ -150,7 +141,6 @@ public class FishingController : MonoBehaviour
 
         currentState = FishingState.FishReady;
         bobber.transform.position = waterSurfacePos + Vector3.down * biteDipDepth;
-        Debug.Log("Fish on the line! Left-click to reel in.");
     }
 
     private void RevealFish()
@@ -172,13 +162,9 @@ public class FishingController : MonoBehaviour
         }
 
         currentState = FishingState.Idle;
-        if (bobber != null)
+        if (bobber != null && rodTip != null)
         {
-            bobber.FreezePhysics();
-            if (rodTip != null)
-            {
-                bobber.transform.position = rodTip.position + Vector3.down * 0.5f;
-            }
+            bobber.AttachToRod(rodTip);
         }
     }
 }

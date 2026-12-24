@@ -123,7 +123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishGenerator
   fishRenderer: {fileID: 869606400395476325}
   colorPropertyName: _BaseColor
-  minSize: 0.05
+  minSize: 0.2
   maxSize: 1
   masterGradient:
     serializedVersion: 2
