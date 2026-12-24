@@ -42,14 +42,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DepthDistance: 3.92
+    - _DepthDistance: 3.59
+    - _DepthFalloff: 0.81
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Smoothness: 1
+    - _Smoothness: 0.8
     - _WaterTiling: 0.11
     m_Colors:
-    - _DeepColor: {r: 0, g: 0.21584696, b: 0.4339623, a: 1}
-    - _ShallowColor: {r: 0, g: 0.7701149, b: 1, a: 1}
+    - _DeepColor: {r: 0, g: 0.19632833, b: 0.3962264, a: 1}
+    - _ShallowColor: {r: 0, g: 0.60694027, b: 1, a: 1}
     - _WaterSpeed: {r: 0.04, g: 0, b: 0.02, a: 0}
     - _WaterSpeed2: {r: -0.02, g: 0, b: 0.03, a: 0}
   m_BuildTextureStacks: []
